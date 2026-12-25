@@ -11,3 +11,5 @@ UNITS   := debug wallpaperconfiguration wallpaperutils wallpaperworkerthread gri
            moc_wallpaperapplet moc_wallpaperwidget moc_wallpaperlistsheet moc_wallpapereditorsheet \
            moc_wallpaperviewwidgetstyle moc_wallpaperviewwidget moc_wallpaperitrans moc_wallpaperimagecontentprovider_p \
            moc_wallpaperimagecontentprovider gen_wallpaperviewwidgetstyledata
+# gives the operand order of one compare in QList<QUrl>::append()
+XFLAGS_wallpapermodel := -include MWidget

@@ -20,11 +20,9 @@ Build facts:
   libprofile, ContentManager and qtsparql-tracker-extensions declare only what is used here, from
   the exported symbols. `mce/` and `devicelock/` add newer constants to the SDK header.
 
-Result: every function is equal, except one.
-
-- NONMATCHING `QList<QUrl>::append(QUrl const&)` in libwallpaperapplet2, one word: the original has
-  `cmp r7, r4`, ours `cmp r4, r7`. The only use is the `bne` two instructions later, so the code is
-  equivalent. gcc orders the operands by internal declaration numbers, which depend on the headers.
+Result: every function is equal. `wallpapermodel.cpp` needs an extra header in front (`XFLAGS_*`) to
+get the operand order of one `cmp`. Without it the code is equivalent: only the `bne` after it uses
+the flags.
 
 Differences that stay in all applets:
 
