@@ -97,8 +97,10 @@ void
 ResetBusinessLogic::getAccess ()
 {
 
-    if (isUsbConnected ())
+    if (isUsbConnected ()) {
+        emit accessDenied ();
         return;
+    }
 
     bool success = false;
 
@@ -141,6 +143,8 @@ ResetBusinessLogic::passwordResult (bool result)
     SYS_DEBUG ("*** result = %s", SYS_BOOL (result));
     if (result == true)
         emit gotAccess ();
+    else
+        emit accessDenied ();
 }
 
 bool
