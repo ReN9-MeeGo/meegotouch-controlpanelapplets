@@ -516,6 +516,13 @@ DisplayWidget::updateColorProfilesCBox ()
     const QStringList& colorProf = m_logic->colorProfileValues ();
     const QMap<QString, QString>& colorProfMap = m_logic->colorProfileMap ();
 
+    /* the list of profiles has changed: fill the combobox again */
+    if (m_colorProfilesCBox->count () != colorProf.size ())
+    {
+        m_colorProfilesCBox->clear ();
+        fillNeeded = true;
+    }
+
     for (int i = 0; i < colorProf.size (); i++)
     {
         QString textId = colorProfMap.value(colorProf.at (i));
