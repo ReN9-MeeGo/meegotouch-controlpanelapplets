@@ -83,6 +83,8 @@ DisplayBusinessLogic::DisplayBusinessLogic (
              SLOT (currentColorProfileChanged ()));
     m_CurrentColorProfile = m_CurrentColorProfileItem->value().toString();
     m_AvailColorProfiles << "Neutral" << "Vivid" << "Muted";
+    if (!m_AvailColorProfiles.contains (m_CurrentColorProfile))
+        m_CurrentColorProfile = m_AvailColorProfiles[0];
 
 #ifndef MEEGO
     m_compositorConf = new QSettings (
@@ -521,6 +523,9 @@ DisplayBusinessLogic::currentColorProfileChanged ()
 {
     QString profile = m_CurrentColorProfileItem->value().toString();
 
+    if (!m_AvailColorProfiles.contains (profile))
+        profile = m_AvailColorProfiles[0];
+
     if (profile != m_CurrentColorProfile) {
         m_CurrentColorProfile = profile;
 
@@ -548,6 +553,9 @@ DisplayBusinessLogic::availableColorProfilesReceivedSlot (
 
     m_AvailColorProfiles = list;
     emit availableColorProfilesReceived ();
+
+    // The current profile may not be on the new list.
+    currentColorProfileChanged ();
 }
 
 /*!
