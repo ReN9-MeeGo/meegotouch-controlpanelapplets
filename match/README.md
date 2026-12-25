@@ -31,3 +31,7 @@ Differences that stay in all applets:
 - The C start-up code comes from another build of the toolchain (28 bytes in `.text`).
 
 Nothing here was run on a device.
+
+Needed next to this repo, all settable on the make command line: the Madde SDK (`MADDE`), the
+extracted PR1.3 packages (`PKGS`), the libraries to link with (`LIBDIRS`) and the headers of
+libmeegotouch 0.25.10-1 (`MTHDRS`, made by `match/meegotouch-headers.sh` in meegotouchhome-pr13).
