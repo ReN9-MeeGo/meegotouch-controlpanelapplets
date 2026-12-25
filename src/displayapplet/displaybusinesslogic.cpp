@@ -267,6 +267,8 @@ DisplayBusinessLogic::colorProfileMap ()
         m_ColorProfileTextIds.insert("Neutral", QtnDispProfileNormal);
         m_ColorProfileTextIds.insert("Vivid", QtnDispProfileVivid);
         m_ColorProfileTextIds.insert("Muted", QtnDispProfileMuted);
+        m_ColorProfileTextIds.insert("Builtin", QtnDispProfileNormal);
+        m_ColorProfileTextIds.insert("hardcoded", QtnDispProfileNormal);
     }
     return m_ColorProfileTextIds;
 }
