@@ -35,3 +35,9 @@ Nothing here was run on a device.
 Needed next to this repo, all settable on the make command line: the Madde SDK (`MADDE`), the
 extracted PR1.3 packages (`PKGS`), the libraries to link with (`LIBDIRS`) and the headers of
 libmeegotouch 0.25.10-1 (`MTHDRS`, made by `match/meegotouch-headers.sh` in meegotouchhome-pr13).
+
+## NON_MATCHING
+
+Bug fixes and other changes that do not match Nokia's binary are behind
+`#ifdef NON_MATCHING`. It is off by default, and the matching build must stay
+without it. The arm64 packages turn it on.

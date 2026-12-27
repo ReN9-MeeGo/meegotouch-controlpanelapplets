@@ -20,6 +20,11 @@
 #include "logowidget.h"
 
 #include <MGConfItem>
+#ifdef NON_MATCHING
+#include <MDeviceProfile>
+#include <MTheme>
+#include <QPixmap>
+#endif
 
 #define DEBUG
 #define WARNING
@@ -40,6 +45,15 @@ LogoWidget::LogoWidget (
     #else
     setImage ("icon-l-about-meego-logo");
     #endif
+
+#ifdef NON_MATCHING
+    // The image is made for the 254 ppi of the N9.
+    QPixmap *logo = MTheme::pixmapCopy ("icon-l-about-nokia-logo");
+    setPixmap (logo->scaledToWidth (
+        logo->width () * MDeviceProfile::instance ()->pixelsPerInch ().width () / 254,
+        Qt::SmoothTransformation));
+    delete logo;
+#endif
 
     //on meego we set the logo with diffrent ID:
     setObjectName ("AboutAppletLogoImage");    

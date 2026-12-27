@@ -276,6 +276,16 @@ AboutBusinessLogic::IMEI ()
 
     imei = deviceInfo.imei ();
 
+#ifdef NON_MATCHING
+    // Our QtMobility has no backend for Nokia's phone service.
+    if (imei.isEmpty ()) {
+        QDBusMessage call = QDBusMessage::createMethodCall ("com.nokia.csd.Info",
+            "/com/nokia/csd/info", "com.nokia.csd.Info", "GetIMEINumber");
+        QDBusReply<QString> reply = QDBusConnection::systemBus ().call (call, QDBus::Block, 5000);
+        imei = reply.value ();
+    }
+
+#endif
     return imei;
 }
 
